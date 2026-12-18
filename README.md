@@ -17,7 +17,6 @@ CONSTRUCTION) and the *Spec Home Schematic Design Notes*.
 | `qa_reconciliation.md` | Takeoff vs. 3D model vs. drawing values, QA checklist, low-confidence items |
 | `model/SFH_3D_Model.html` | Interactive layered 3D model (three.js is inlined, so it works offline). Drag to orbit, toggle 25 layers, click an element to inspect it, and use the section cut |
 | `model/model_notes.md` | Model units, axes, layers and limitations |
-| `takeoff_evidence/` | Calibrated crops of the drawings used for measurement |
 
 ## Rebuild
 
@@ -27,7 +26,8 @@ scripts/build_all.sh   # needs python3 + openpyxl + LibreOffice (soffice)
 
 `model_data.py` holds the building geometry, and both the 3D model and the reconciliation read from it.
 `build_estimate.py` writes the workbook, which LibreOffice then recalculates. `build_reports.py` writes the
-model and the markdown reports.
+model and the markdown reports. If `scripts/vendor/` (three.js r128 `three.min.js` and `OrbitControls.js`) is
+not present, a rebuilt model loads three.js from the CDN and needs internet to open.
 
 > Preliminary budget only. Unit costs are the estimator's budget values for the Monroe / Ouachita market as of
 > 2026-10-15. They are not quotes. There are no structural, MEP or geotechnical documents yet, so those scopes

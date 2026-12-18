@@ -112,7 +112,7 @@ for k, ids in LAYER_IDS.items():
 tpl = open(os.path.join(ROOT, "scripts", "model_template.html")).read()
 body = tpl.replace("__MODEL_DATA__", md.as_json()).replace("__TAKEOFF_QTY__", json.dumps(QTXT))
 os.makedirs(os.path.join(OUT, "model"), exist_ok=True)
-# standalone copy inlines three.js r128 (MIT, scripts/vendor) so it opens offline; the artifact copy uses the CDN
+# standalone copy inlines three.js r128 from scripts/vendor if present (opens offline); otherwise it keeps the CDN tags
 vend = os.path.join(ROOT, "scripts", "vendor")
 sa_body = body
 for url, fn in (("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", "three.min.js"),
